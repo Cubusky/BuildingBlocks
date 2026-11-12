@@ -28,7 +28,7 @@ If you need support or guidance, feel free to reach out to us on our [Discord Se
 <!-- Links -->
 
 [discord]: https://discord.gg/c979gvkHdb
-[website]: https://cubusky.code
+[website]: https://cubusky.com
 [covenant]: https://www.contributor-covenant.org/version/2/1/code_of_conduct/
 [husky]: https://alirezanet.github.io/Husky.Net/
 [csharpier]: https://csharpier.com/
