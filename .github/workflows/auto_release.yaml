@@ -36,9 +36,6 @@ jobs:
     steps:
       - name: 🧾 Checkout
         uses: actions/checkout@v6
-        with:
-          lfs: true
-          submodules: 'recursive'
 
       - name: 🧑‍🔬 Check Test Results
         id: tests
