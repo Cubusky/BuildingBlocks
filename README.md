@@ -1,20 +1,16 @@
 # 🧱 BuildingBlocks
 
-BuildingBlocks is a generic implementation of the command pattern that allows you to add type-constrained commands onto objects, as if you were extending them with custom-made methods. It is designed for high performance, extensibility and type-safety.
+BuildingBlocks is a generic implementation of the command pattern that allows you to add type-constrained commands (hereinafter referred to as operations) onto objects.
 
 <p align="center">
 <img alt="Cubusky.BuildingBlocks" src="Cubusky.BuildingBlocks/icon.png" width="200">
 </p>
 
-BuildingBlocks allows you to make as many commands, hereto referred to as operations, as you want in the form of structs that implement the `IOperation<T>` interface, where `T` is the type of the class that they should be allowed to perform operations on. This allows you to add operations to a class without modifying its underlying data or exposing its internal state. Because of this rigid type-safety, we can ensure that operations are never boxed and can only be invoked on types that they conform to.
+What makes BuildingBlocks unique is that operations are decoupled from their execution. This allows creators to provide a library full of operations with sensible defaults, that can be overwritten by its users.
 
-### ✨ Set up once, enjoy clean syntax forever
+It also offers all the regular benefits of a command pattern, e.g. extending classes without modifying their internal state. Operations are never boxed, and focusses on type-safety, extendibility and performance (in that order).
 
-```csharp
-var first = new First(5);
-first.Perform(new Addition(5));
-Console.WriteLine(first.Value); // Outputs 10
-```
+If you have any questions about use cases, feel free to join the [Cubusky Discord server][discord] and ask in the `#buildingblocks` channel.
 
 ## 🐕 Installation
 
@@ -24,15 +20,70 @@ Find the latest version of [Cubusky.BuildingBlocks][nuget] on nuget.
 dotnet add package Cubusky.BuildingBlocks
 ```
 
+## ✨ Set up once, enjoy clean syntax forever
+
+Once your operations are set up, users can use them like any normal method!
+
+```csharp
+var first = new First(5);
+first.Perform(new Addition(5));
+Console.WriteLine(first.Value); // Outputs 10
+```
+
 ## 🪾 Extendable and Overridable
 
-Ever wanted to add a method to a class that you don't own? 
-<br/>
-Or maybe you do own the class, but you want users to be able to override and extend it? 
-<br/>
-BuildingBlocks allows you to do both!
+Let's say it's opposite day and one of your users needs the addition operation to suddenly subtract. All they have to do is override what method is executed:
 
-It allows **you** to provide sensible defaults and **your users** the freedom to extend and override them.
+```csharp
+OperationMap.Shared.Set<First, Addition>((first, addition) =>
+{
+  first.Value -= addition.Value;
+});
+```
+
+Now the same operation executes a totally new method!
+
+```csharp
+var first = new First(5);
+first.Perform(new Addition(5));
+Console.WriteLine(first.Value); // Outputs 0
+```
+
+This allows ***you*** to create a library full of sensible defaults, and ***your users*** the freedom to extend and override them.
+
+## :bulb: Ideas
+
+The structure of BuildingBlocks is solid and feature-complete. In the future, now that we have this foundation, we want to make it easier to use and more performant by default. We think we can utilize source generation in order to deprecate the `OperationMap` and eliminate dictionary lookup and type-tree pruning.
+
+```csharp
+public readonly record struct Addition : IOperation<First>
+{
+  [Operation]
+  public static void Callback(First first, Addition addition)
+  {
+    // ...
+  }
+}
+```
+
+<!--We'd like to build better tools faster as much as we can, but Cubusky is currently fully operated within our limited spare time. Please consider donating and turning open-source tool development into our fulltime gig!-->
+
+<!--
+> [!NOTE]
+> We'd like to build better tools faster as much as we can, but our costs are currently paid for out of pocket. Please consider donating and giving us the space to expand our open-source efforts.
+
+<iframe src="https://github.com/sponsors/Cubusky/card" title="Sponsor Cubusky" height="225" width="600" style="border: 0;"></iframe>
+-->
+
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+
+# 📝 Documentation
+
+This is the documentation for BuildingBlocks. It will guide you through the process of setting up your own operations and how to use them.
 
 ## 🪽 Quick Start
 
@@ -262,3 +313,5 @@ public class Example
 <!-- Links -->
 
 [nuget]: https://www.nuget.org/packages/Cubusky.BuildingBlocks
+[discord]: https://discord.gg/c979gvkHdb
+[sponsors]: https://github.com/sponsors/Cubusky
